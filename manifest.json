@@ -1,0 +1,10 @@
+{
+  "name": "Gym Manager",
+  "short_name": "Gym Manager",
+  "description": "Mobile-first gym membership management",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c100e",
+  "theme_color": "#101512",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

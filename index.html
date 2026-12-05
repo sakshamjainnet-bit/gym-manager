@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="Gym Manager - simple gym membership management">
+  <title>Gym Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GM</div>
+        <div><div class="brand-name">GYM MANAGER</div><div class="brand-sub">FITNESS CLUB ADMIN</div></div>
+      </div>
+      <button class="avatar" aria-label="Profile">GM</button>
+    </header>
+
+    <main>
+      <section class="page active" id="dashboard-page">
+        <div class="welcome-row">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted" id="today-label">Your gym at a glance</p></div>
+          <button class="icon-button" id="quick-add" aria-label="Add member">＋</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-content">
+            <span class="pill live-pill"><span class="dot"></span> GYM OVERVIEW</span>
+            <h2>Build consistency.<br><span>Track progress.</span></h2>
+            <p>Keep your members and memberships organized in one place.</p>
+          </div>
+          <div class="hero-symbol">↗</div>
+        </div>
+
+        <div class="section-heading"><h2>Membership summary</h2><span class="muted small">LIVE COUNTS</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">♙</span><span class="stat-label">TOTAL MEMBERS</span></div><strong id="total-count">0</strong><span class="stat-foot">All registered members</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="stat-label">ACTIVE</span></div><strong id="active-count">0</strong><span class="stat-foot">Membership is current</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">◷</span><span class="stat-label">EXPIRING SOON</span></div><strong id="expiring-count">0</strong><span class="stat-foot">Within the next 3 days</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon red">₹</span><span class="stat-label">DUES PENDING</span></div><strong id="dues-total">₹0</strong><span class="stat-foot">Unpaid balance</span></article>
+        </div>
+
+        <div class="section-heading"><h2>Upcoming expiries</h2><button class="text-button" data-page="members">View all</button></div>
+        <div class="panel" id="upcoming-list"><div class="empty-state">No upcoming expiries yet.</div></div>
+
+        <div class="section-heading"><h2>Quick actions</h2></div>
+        <div class="quick-grid">
+          <button class="quick-action" id="add-member-action"><span class="quick-icon">＋</span><span>Add member</span></button>
+          <button class="quick-action" data-page="members"><span class="quick-icon">♙</span><span>View members</span></button>
+          <button class="quick-action" data-page="payments"><span class="quick-icon">₹</span><span>Payments</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="members-page">
+        <div class="page-title-row"><div><p class="eyebrow">YOUR COMMUNITY</p><h1>Members</h1><p class="muted">Manage your gym members</p></div><button class="primary-button compact" id="members-add">＋ Add</button></div>
+        <label class="search-box"><span>⌕</span><input id="member-search" type="search" placeholder="Search name or phone"></label>
+        <div class="filter-row">
+          <button class="filter-chip selected" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="active">Active</button>
+          <button class="filter-chip" data-filter="expiring">Expiring</button>
+          <button class="filter-chip" data-filter="expired">Expired</button>
+        </div>
+        <div class="member-list" id="member-list"></div>
+      </section>
+
+      <section class="page" id="payments-page">
+        <div><p class="eyebrow">FINANCIALS</p><h1>Payments</h1><p class="muted">Track membership fees and pending dues</p></div>
+        <div class="payment-total"><span>Total pending</span><strong id="payment-dues">₹0</strong><small>Across all members</small></div>
+        <div class="section-heading"><h2>Member balances</h2></div>
+        <div class="panel" id="payment-list"></div>
+      </section>
+
+      <section class="page" id="settings-page">
+        <div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="muted">Manage your Gym Manager app</p></div>
+        <div class="settings-card">
+          <div class="settings-icon">🏋</div><div><strong>Gym Manager</strong><p class="muted small">Mobile membership dashboard</p></div>
+        </div>
+        <div class="panel settings-panel">
+          <div class="setting-row"><div><strong>Data storage</strong><p class="muted small">Currently saved on this device</p></div><span class="status-tag">LOCAL</span></div>
+          <div class="setting-row"><div><strong>WhatsApp reminders</strong><p class="muted small">Automation will be connected in a later step</p></div><span class="status-tag pending">NEXT STEP</span></div>
+          <button class="danger-button" id="clear-data">Clear all demo data</button>
+        </div>
+        <p class="fine-print">This starter version stores data in this browser only. Connect a secure online database before using it across multiple devices or with real customer records.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-page="members"><span>♙</span><small>Members</small></button>
+      <button class="nav-item" data-page="payments"><span>₹</span><small>Payments</small></button>
+      <button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <dialog id="member-dialog">
+    <form id="member-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">NEW PROFILE</p><h2>Add member</h2></div><button type="button" class="close-button" id="close-dialog">×</button></div>
+      <label>Full name<input name="name" required maxlength="60" placeholder="e.g. Rahul Sharma"></label>
+      <label>Phone number<input name="phone" required inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="e.g. 9876543210"></label>
+      <div class="form-grid">
+        <label>Plan<select name="plan"><option>Monthly</option><option>Quarterly</option><option>Half-yearly</option><option>Yearly</option></select></label>
+        <label>Plan fee (₹)<input name="fee" type="number" min="0" step="1" required placeholder="1000"></label>
+      </div>
+      <div class="form-grid">
+        <label>Start date<input name="start" type="date" required></label>
+        <label>Paid (₹)<input name="paid" type="number" min="0" step="1" value="0" required></label>
+      </div>
+      <p class="form-note">The expiry date is calculated from the plan and start date. You can adjust it later in the member record.</p>
+      <button class="primary-button submit-button" type="submit">Save member</button>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog"><div id="detail-content"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
