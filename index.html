@@ -81,6 +81,14 @@
           <div class="settings-icon">🏋</div><div><strong>Gym Manager</strong><p class="muted small">Mobile membership dashboard</p></div>
         </div>
         <div class="panel settings-panel">
+          <div class="setting-row"><div><strong>Default membership fees</strong><p class="muted small">Set the standard price for each plan</p></div><span class="status-tag">EDITABLE</span></div>
+          <form id="pricing-form" class="pricing-form">
+            <label>Monthly (1 month)<input name="monthly" type="number" min="0" step="1" required></label>
+            <label>Quarterly (3 months)<input name="quarterly" type="number" min="0" step="1" required></label>
+            <label>Half-yearly (6 months)<input name="halfyearly" type="number" min="0" step="1" required></label>
+            <label>Yearly (12 months)<input name="yearly" type="number" min="0" step="1" required></label>
+            <button class="primary-button submit-button" type="submit">Save default fees</button>
+          </form>
           <div class="setting-row"><div><strong>Data storage</strong><p class="muted small">Currently saved on this device</p></div><span class="status-tag">LOCAL</span></div>
           <div class="setting-row"><div><strong>WhatsApp reminders</strong><p class="muted small">Automation will be connected in a later step</p></div><span class="status-tag pending">NEXT STEP</span></div>
           <button class="danger-button" id="clear-data">Clear all demo data</button>
